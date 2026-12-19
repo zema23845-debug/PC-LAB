@@ -1,84 +1,822 @@
+
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cat World</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC LAB — Конфигуратор ПК</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+:root{
+--bg:#080a12;
+--panel:#111624;
+--panel2:#171e30;
+--line:#29334b;
+--text:#f3f5ff;
+--muted:#8993ad;
+--accent:#9b6bff;
+--cyan:#35d9ff;
+--green:#4de2a1;
+--red:#ff6d8c;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at 10% 10%,#33205b55,transparent 35%),
+radial-gradient(ellipse at 90% 30%,#123e5b44,transparent 35%),
+var(--bg);
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+}
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+opacity:.14;
+background-image:
+linear-gradient(#8793b012 1px,transparent 1px),
+linear-gradient(90deg,#8793b012 1px,transparent 1px);
+background-size:45px 45px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1450px;margin:auto;padding:0 28px}
+
+header{
+height:76px;
+position:sticky;
+top:0;
+z-index:20;
+background:#090b14eF;
+backdrop-filter:blur(20px);
+border-bottom:1px solid #ffffff12;
+}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent);text-shadow:0 0 20px #9b6bff99}
+.nav{display:flex;gap:8px}
+.nav a{
+text-decoration:none;
+color:var(--muted);
+font-size:12px;
+font-weight:800;
+padding:12px 17px;
+border-radius:9px;
+transition:.25s;
+}
+.nav a:hover,.nav a.active{background:#9b6bff22;color:white}
+.status{
+font-size:10px;
+color:var(--green);
+border:1px solid #4de2a144;
+padding:9px 13px;
+border-radius:30px;
+}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+
+.hero{
+padding:75px 0 60px;
+display:grid;
+grid-template-columns:1.3fr .7fr;
+gap:35px;
+align-items:center;
+}
+.eyebrow,.tag{
+color:var(--cyan);
+font-size:10px;
+letter-spacing:3px;
+font-weight:900;
+}
+.hero h1{
+font-size:clamp(40px,5.5vw,75px);
+line-height:1.03;
+letter-spacing:-4px;
+margin:20px 0;
+}
+.hero h1 span{
+background:linear-gradient(100deg,#a77aff,#35d9ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+background-size:200% auto;
+animation:gradient 5s linear infinite;
+}
+.hero p{color:var(--muted);max-width:600px;line-height:1.8;font-size:13px}
+.hero-actions{display:flex;gap:12px;margin-top:28px}
+.btn{
+border:0;
+border-radius:10px;
+padding:14px 19px;
+font-size:11px;
+font-weight:900;
+transition:.25s;
+}
+.primary{
+color:white;
+background:linear-gradient(110deg,#8151ed,#477bff);
+box-shadow:0 5px 25px #8151ed44;
+}
+.primary:hover{transform:translateY(-4px);box-shadow:0 10px 35px #8151ed88}
+.secondary{color:white;background:#171d2d;border:1px solid var(--line)}
+.secondary:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{
+background:linear-gradient(145deg,#171d30,#101522);
+border:1px solid var(--line);
+border-radius:15px;
+padding:22px;
+transition:.3s;
+}
+.stat:hover{transform:translateY(-5px);border-color:var(--accent)}
+.stat strong{font-size:26px;display:block}
+.stat span{font-size:9px;color:var(--muted);display:block;margin-top:8px}
+
+.section{padding:35px 0 65px}
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:20px;
+margin-bottom:25px;
+}
+.section-head h2{font-size:28px;letter-spacing:-1px;margin:9px 0}
+.section-head p{font-size:12px;color:var(--muted);margin:7px 0}
+
+.toolbar{display:flex;gap:10px;margin-bottom:17px}
+.search{
+flex:1;
+min-width:100px;
+background:#111624;
+border:1px solid var(--line);
+border-radius:10px;
+padding:14px;
+color:white;
+outline:none;
+}
+.search:focus{border-color:var(--accent);box-shadow:0 0 20px #9b6bff22}
+.sort{
+background:#111624;
+border:1px solid var(--line);
+color:white;
+border-radius:10px;
+padding:0 14px;
+outline:none;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+background:#121827;
+color:#9da8ba;
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px 13px;
+font-size:10px;
+font-weight:800;
+transition:.2s;
+}
+.tab:hover{border-color:var(--cyan);color:white;transform:translateY(-2px)}
+.tab.active{
+background:linear-gradient(110deg,#7548d9,#345ac0);
+border-color:transparent;
+color:white;
+box-shadow:0 4px 20px #7548d944;
+}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.component{
+background:linear-gradient(145deg,#171e30,#101522);
+border:1px solid var(--line);
+border-radius:14px;
+padding:17px;
+min-height:180px;
+display:flex;
+flex-direction:column;
+transition:.25s;
+animation:appear .35s ease both;
+}
+.component:hover{
+transform:translateY(-6px);
+border-color:var(--accent);
+box-shadow:0 12px 35px #0006,0 0 25px #9b6bff19;
+}
+.comp-type{font-size:9px;color:var(--cyan);font-weight:900;letter-spacing:1.5px}
+.component h3{font-size:13px;line-height:1.5;margin:12px 0 8px}
+.specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.spec{
+font-size:9px;
+color:#b6c0d5;
+background:#222b40;
+border:1px solid #ffffff08;
+border-radius:6px;
+padding:6px 8px;
+}
+.comp-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.score{font-size:10px;color:var(--green);font-weight:800}
+.add{
+width:32px;height:32px;
+border:1px solid #9b6bff88;
+background:#9b6bff18;
+color:#b999ff;
+border-radius:9px;
+font-size:20px;
+transition:.2s;
+}
+.add:hover{background:var(--accent);color:white;transform:rotate(90deg)}
+.empty{
+grid-column:1/-1;
+color:var(--muted);
+text-align:center;
+padding:45px 10px;
+background:var(--panel);
+border:1px dashed var(--line);
+border-radius:12px;
+}
+
+.builder{max-width:1050px;margin:auto}
+.builder-box{
+background:linear-gradient(160deg,#191f32,#101522);
+border:1px solid var(--line);
+border-radius:17px;
+padding:22px;
+box-shadow:0 10px 35px #0003;
+}
+.builder-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.builder-top h3{margin:0;font-size:18px}
+.clear{background:none;border:0;color:#9ba6b7;font-size:10px}
+.clear:hover{color:var(--red)}
+.build-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.build-slot{background:#0c111d;border:1px solid #29334b;border-radius:10px;padding:13px}
+.slot-head{
+display:flex;
+justify-content:space-between;
+color:#9ba8c0;
+font-size:9px;
+font-weight:800;
+margin-bottom:8px;
+}
+.slot-name{font-size:11px;line-height:1.5;color:#e6ebf2}
+.placeholder{font-size:10px;color:#667286}
+.remove{border:0;background:none;color:#718096;font-size:17px}
+.remove:hover{color:var(--red)}
+.build-summary{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}
+.summary-row{
+display:flex;
+justify-content:space-between;
+font-size:11px;
+color:#aab4c7;
+margin:10px 0;
+gap:8px;
+}
+.summary-row strong{color:white;text-align:right}
+.power{height:8px;background:#252d40;border-radius:10px;overflow:hidden;margin:11px 0}
+.power span{
+display:block;height:100%;width:0;
+background:linear-gradient(90deg,#8554ed,#35d9ff);
+border-radius:10px;transition:width .6s;
+}
+.compat{font-size:10px;line-height:1.7;padding:12px;border-radius:9px;background:#4de2a112;color:var(--green);margin-top:13px}
+.compat.warn{background:#ffad7512;color:#ffad75}
+.builder-actions{display:flex;gap:10px;margin-top:16px}
+.builder-actions button{flex:1}
+
+.tools-title{margin:55px 0 20px}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.tool-card{
+background:linear-gradient(145deg,#171e30,#101522);
+border:1px solid var(--line);
+border-radius:16px;
+padding:23px;
+transition:.3s;
+}
+.tool-card:hover{border-color:#7653cb;box-shadow:0 10px 35px #0004}
+.tool-card h3{margin:0 0 9px;font-size:17px}
+.tool-card p{color:var(--muted);font-size:11px;line-height:1.7;margin:0 0 19px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field label{font-size:10px;color:#9ba6b7;display:block;margin-bottom:8px}
+.field select{
+width:100%;background:#0c111d;border:1px solid var(--line);
+color:white;border-radius:9px;padding:12px;outline:none;
+}
+.result{margin-top:17px;background:#0c111d;border:1px solid var(--line);border-radius:11px;padding:16px}
+.result-label{font-size:9px;color:var(--muted);letter-spacing:1.5px;font-weight:800}
+.result-number{font-size:37px;font-weight:900;color:var(--cyan);margin:7px 0}
+.result small{font-size:10px;color:#93a0b2}
+.benchmark{display:flex;align-items:center;gap:17px}
+.bench-circle{
+width:82px;height:82px;border-radius:50%;
+border:4px solid var(--accent);
+display:grid;place-items:center;
+font-size:17px;font-weight:900;flex-shrink:0;
+box-shadow:0 0 25px #9b6bff33;
+}
+.bench-info{font-size:11px;color:#aab4c4;line-height:1.8}
+.back-button{margin-top:18px;width:100%}
+
+footer{border-top:1px solid var(--line);padding:27px 0;color:#687487;font-size:10px}
+.foot{display:flex;justify-content:space-between;gap:15px}
+
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradient{0%{background-position:0% center}100%{background-position:200% center}}
+
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){
+.wrap{padding:0 16px}
+.hero{grid-template-columns:1fr;padding-top:45px}
+.build-list,.tools-grid{grid-template-columns:1fr}
+.status{display:none}
+.nav a{font-size:10px;padding:9px}
+}
+@media(max-width:520px){
+.cards{grid-template-columns:1fr}
+.hero h1{letter-spacing:-2px}
+.section-head{align-items:start;flex-direction:column}
+.toolbar{flex-direction:column}
+.sort{padding:12px}
+.hero-actions{flex-wrap:wrap}
+.stat{padding:16px}
+.stat strong{font-size:22px}
+.logo{font-size:20px}
+.nav a{font-size:9px;padding:8px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
-
 <body>
 
-    <header>
-        <h1>Cat World</h1>
+<header>
+<div class="wrap head">
+<div class="logo">PC <span>LAB</span></div>
+<nav class="nav">
+<a href="#" class="active" onclick="showPage('catalogPage',this);return false">Каталог</a>
+<a href="#" onclick="showPage('builderPage',this);return false">Сборка ПК</a>
+</nav>
+<div class="status">● SYSTEM ONLINE</div>
+</div>
+</header>
 
-        <nav>
-            <a href="#home">Главная</a>
-            <a href="#gallery">Галерея</a>
-            <a href="#facts">Факты</a>
-            <a href="#about">О сайте</a>
-        </nav>
-    </header>
+<main class="wrap">
 
-    <main>
+<section class="hero">
+<div>
+<div class="eyebrow">PC COMPONENTS CONFIGURATOR</div>
+<h1>СОБЕРИ СВОЙ<br><span>ИДЕАЛЬНЫЙ ПК</span></h1>
+<p>Выбирай комплектующие, проверяй совместимость и оценивай игровую производительность. Всё необходимое для сборки — в одном месте.</p>
+<div class="hero-actions">
+<button class="btn primary" onclick="showPage('catalogPage')">Открыть каталог ↗</button>
+<button class="btn secondary" onclick="showPage('builderPage')">Моя сборка ↗</button>
+</div>
+</div>
+<div class="hero-stats">
+<div class="stat"><strong id="totalParts">142</strong><span>КОМПЛЕКТУЮЩИХ</span></div>
+<div class="stat"><strong>7</strong><span>КАТЕГОРИЙ ЖЕЛЕЗА</span></div>
+<div class="stat"><strong>FPS</strong><span>КАЛЬКУЛЯТОР ИГР</span></div>
+<div class="stat"><strong>LIVE</strong><span>АНАЛИЗ СБОРКИ</span></div>
+</div>
+</section>
 
-        <section id="home">
-            <h2>Добро пожаловать!</h2>
-            <p>Самый пушистый сайт о кошках.</p>
+<section class="section page active" id="catalogPage">
+<div class="section-head">
+<div>
+<div class="tag">HARDWARE DATABASE</div>
+<h2>Каталог комплектующих</h2>
+<p>Выбирай категорию, находи нужные детали и добавляй их в сборку.</p>
+</div>
+</div>
+<div class="toolbar">
+<input id="search" class="search" placeholder="Поиск комплектующих..." oninput="renderCatalog()">
+<select id="sort" class="sort" onchange="renderCatalog()">
+<option value="default">Сначала популярные</option>
+<option value="score">По производительности</option>
+<option value="name">По названию</option>
+</select>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="cards" id="cards"></div>
+</section>
 
-            <button onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">
-                Смотреть котиков
-            </button>
-        </section>
+<section class="section page" id="builderPage">
+<div class="builder">
+<div class="section-head">
+<div>
+<div class="tag">PC CONFIGURATOR</div>
+<h2>Конструктор сборки</h2>
+<p>Выбранные комплектующие, совместимость и производительность.</p>
+</div>
+</div>
 
-        <section id="gallery">
-            <h2>Наши котики</h2>
+<div class="builder-box">
+<div class="builder-top">
+<h3>Твоя сборка</h3>
+<button class="clear" onclick="clearBuild()">ОЧИСТИТЬ ×</button>
+</div>
+<div class="build-list" id="buildList"></div>
+<div class="build-summary">
+<div class="summary-row"><span>Общая производительность</span><strong id="buildScore">0 / 100</strong></div>
+<div class="power"><span id="powerBar"></span></div>
+<div class="summary-row"><span>Потребление</span><strong id="buildWatts">0 Вт</strong></div>
+<div class="summary-row"><span>Рекомендуемый БП</span><strong id="recommendedPsu">—</strong></div>
+<div class="compat" id="compat">Добавь комплектующие, чтобы увидеть анализ сборки.</div>
+</div>
+<div class="builder-actions">
+<button class="btn secondary" onclick="showPage('catalogPage')">＋ Добавить детали</button>
+<button class="btn primary" onclick="clearBuild()">Очистить сборку</button>
+</div>
+</div>
 
-            <div class="cat-card">
+<div class="tools-title">
+<div class="tag">PERFORMANCE CENTER</div>
+<h2>Тестирование системы</h2>
+<p style="color:var(--muted);font-size:12px">FPS Calculator и Benchmark прямо внутри конструктора.</p>
+</div>
 
-                <img
-                    id="catImage"
-                    src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400"
-                    alt="Котик"
-                >
+<div class="tools-grid">
+<div class="tool-card">
+<h3>🎮 FPS Calculator</h3>
+<p>Выбери игру и настройки графики. Для расчёта добавь процессор и видеокарту.</p>
+<div class="field-row">
+<div class="field">
+<label>ИГРА</label>
+<select id="game">
+<option value="cs2">Counter-Strike 2</option>
+<option value="valorant">Valorant</option>
+<option value="gta">GTA V</option>
+<option value="fortnite">Fortnite</option>
+<option value="warzone">Warzone</option>
+<option value="minecraft">Minecraft</option>
+<option value="pubg">PUBG</option>
+<option value="warthunder">War Thunder</option>
+</select>
+</div>
+<div class="field">
+<label>ГРАФИКА</label>
+<select id="quality">
+<option value="low">Низкая</option>
+<option value="medium">Средняя</option>
+<option value="high">Высокая</option>
+<option value="ultra">Ультра</option>
+</select>
+</div>
+</div>
+<button class="btn primary" style="margin-top:13px;width:100%" onclick="calculateFPS()">Рассчитать FPS</button>
+<div class="result">
+<div class="result-label">ПРИМЕРНЫЙ РЕЗУЛЬТАТ</div>
+<div class="result-number" id="fpsResult">— FPS</div>
+<small id="fpsNote">Выбери параметры и нажми расчёт.</small>
+</div>
+</div>
 
-                <h3 id="catName">Мурзик</h3>
+<div class="tool-card">
+<h3>⚡ PC Benchmark</h3>
+<p>Условная оценка мощности выбранной сборки.</p>
+<button class="btn primary" style="width:100%" onclick="runBenchmark()">Запустить Benchmark</button>
+<div class="result benchmark">
+<div class="bench-circle" id="benchCircle">—</div>
+<div class="bench-info">
+<strong id="benchTitle">Ожидание запуска</strong><br>
+<span id="benchText">Добавь CPU и GPU в сборку.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-                <p id="catDescription">Любитель поспать.</p>
+</main>
 
-                <button id="nextCat">Следующий кот</button>
+<footer>
+<div class="wrap foot">
+<span>PC LAB © 2026 — PC COMPONENTS CONFIGURATOR</span>
+<span>Условная оценка производительности · v3.0</span>
+</div>
+</footer>
 
-            </div>
-        </section>
+<script>
+const categories=[
+{id:"all",name:"ВСЕ КОМПЛЕКТУЮЩИЕ"},
+{id:"cpu",name:"ПРОЦЕССОРЫ"},
+{id:"gpu",name:"ВИДЕОКАРТЫ"},
+{id:"motherboard",name:"МАТЕРИНСКИЕ ПЛАТЫ"},
+{id:"ram",name:"ОПЕРАТИВНАЯ ПАМЯТЬ"},
+{id:"storage",name:"НАКОПИТЕЛИ"},
+{id:"psu",name:"БЛОКИ ПИТАНИЯ"},
+{id:"cooler",name:"ОХЛАЖДЕНИЕ"}
+];
 
-        <section id="facts">
-            <h2>Интересные факты</h2>
+const components=[
+{id:1,category:"cpu",name:"Intel Core i3-10100F",socket:"LGA1200",score:35,watts:65},
+{id:2,category:"cpu",name:"Intel Core i3-10105F",socket:"LGA1200",score:37,watts:65},
+{id:3,category:"cpu",name:"Intel Core i5-10400F",socket:"LGA1200",score:48,watts:65},
+{id:4,category:"cpu",name:"Intel Core i5-10600K",socket:"LGA1200",score:57,watts:125},
+{id:5,category:"cpu",name:"Intel Core i7-10700F",socket:"LGA1200",score:66,watts:65},
+{id:6,category:"cpu",name:"Intel Core i9-10900K",socket:"LGA1200",score:78,watts:125},
+{id:7,category:"cpu",name:"Intel Core i3-12100F",socket:"LGA1700",score:52,watts:58},
+{id:8,category:"cpu",name:"Intel Core i5-12400F",socket:"LGA1700",score:67,watts:65},
+{id:9,category:"cpu",name:"Intel Core i5-12600KF",socket:"LGA1700",score:76,watts:125},
+{id:10,category:"cpu",name:"Intel Core i7-12700KF",socket:"LGA1700",score:86,watts:190},
+{id:11,category:"cpu",name:"Intel Core i9-12900K",socket:"LGA1700",score:92,watts:241},
+{id:12,category:"cpu",name:"Intel Core i5-13400F",socket:"LGA1700",score:73,watts:148},
+{id:13,category:"cpu",name:"Intel Core i5-13600KF",socket:"LGA1700",score:86,watts:181},
+{id:14,category:"cpu",name:"Intel Core i7-13700KF",socket:"LGA1700",score:94,watts:253},
+{id:15,category:"cpu",name:"Intel Core i9-13900K",socket:"LGA1700",score:99,watts:253},
+{id:16,category:"cpu",name:"Intel Core i5-14400F",socket:"LGA1700",score:76,watts:148},
+{id:17,category:"cpu",name:"Intel Core i7-14700K",socket:"LGA1700",score:97,watts:253},
+{id:18,category:"cpu",name:"AMD Ryzen 5 3600",socket:"AM4",score:45,watts:65},
+{id:19,category:"cpu",name:"AMD Ryzen 5 5500",socket:"AM4",score:49,watts:65},
+{id:20,category:"cpu",name:"AMD Ryzen 5 5600",socket:"AM4",score:60,watts:65},
+{id:21,category:"cpu",name:"AMD Ryzen 5 5600X",socket:"AM4",score:63,watts:65},
+{id:22,category:"cpu",name:"AMD Ryzen 7 5700X",socket:"AM4",score:69,watts:65},
+{id:23,category:"cpu",name:"AMD Ryzen 7 5800X3D",socket:"AM4",score:84,watts:105},
+{id:24,category:"cpu",name:"AMD Ryzen 9 5900X",socket:"AM4",score:82,watts:105},
+{id:25,category:"cpu",name:"AMD Ryzen 9 5950X",socket:"AM4",score:88,watts:105},
+{id:26,category:"cpu",name:"AMD Ryzen 5 7500F",socket:"AM5",score:72,watts:65},
+{id:27,category:"cpu",name:"AMD Ryzen 5 7600",socket:"AM5",score:76,watts:65},
+{id:28,category:"cpu",name:"AMD Ryzen 5 7600X",socket:"AM5",score:79,watts:105},
+{id:29,category:"cpu",name:"AMD Ryzen 7 7700",socket:"AM5",score:82,watts:65},
+{id:30,category:"cpu",name:"AMD Ryzen 7 7800X3D",socket:"AM5",score:96,watts:120},
+{id:31,category:"cpu",name:"AMD Ryzen 9 7900X",socket:"AM5",score:91,watts:170},
+{id:32,category:"cpu",name:"AMD Ryzen 9 7950X",socket:"AM5",score:97,watts:170},
+{id:33,category:"cpu",name:"AMD Ryzen 5 9600X",socket:"AM5",score:83,watts:65},
+{id:34,category:"cpu",name:"AMD Ryzen 7 9700X",socket:"AM5",score:90,watts:65},
+{id:35,category:"cpu",name:"AMD Ryzen 7 9800X3D",socket:"AM5",score:99,watts:120},
 
-            <p id="factText">
-                Нажми кнопку, чтобы узнать факт!
-            </p>
+{id:36,category:"gpu",name:"NVIDIA GeForce GTX 1050 Ti",score:20,watts:75},
+{id:37,category:"gpu",name:"NVIDIA GeForce GTX 1650",score:27,watts:75},
+{id:38,category:"gpu",name:"NVIDIA GeForce GTX 1660",score:35,watts:120},
+{id:39,category:"gpu",name:"NVIDIA GeForce GTX 1660 SUPER",score:40,watts:125},
+{id:40,category:"gpu",name:"NVIDIA GeForce RTX 2060",score:48,watts:160},
+{id:41,category:"gpu",name:"NVIDIA GeForce RTX 2060 SUPER",score:53,watts:175},
+{id:42,category:"gpu",name:"NVIDIA GeForce RTX 3060 12GB",score:58,watts:170},
+{id:43,category:"gpu",name:"NVIDIA GeForce RTX 3060 Ti",score:65,watts:200},
+{id:44,category:"gpu",name:"NVIDIA GeForce RTX 3070",score:72,watts:220},
+{id:45,category:"gpu",name:"NVIDIA GeForce RTX 3080",score:82,watts:320},
+{id:46,category:"gpu",name:"NVIDIA GeForce RTX 3090",score:87,watts:350},
+{id:47,category:"gpu",name:"NVIDIA GeForce RTX 4060",score:62,watts:115},
+{id:48,category:"gpu",name:"NVIDIA GeForce RTX 4060 Ti",score:70,watts:160},
+{id:49,category:"gpu",name:"NVIDIA GeForce RTX 4070",score:79,watts:200},
+{id:50,category:"gpu",name:"NVIDIA GeForce RTX 4070 SUPER",score:85,watts:220},
+{id:51,category:"gpu",name:"NVIDIA GeForce RTX 4070 Ti SUPER",score:91,watts:285},
+{id:52,category:"gpu",name:"NVIDIA GeForce RTX 4080 SUPER",score:96,watts:320},
+{id:53,category:"gpu",name:"NVIDIA GeForce RTX 4090",score:100,watts:450},
+{id:54,category:"gpu",name:"NVIDIA GeForce RTX 5060",score:72,watts:145},
+{id:55,category:"gpu",name:"NVIDIA GeForce RTX 5070",score:88,watts:250},
+{id:56,category:"gpu",name:"NVIDIA GeForce RTX 5070 Ti",score:94,watts:300},
+{id:57,category:"gpu",name:"AMD Radeon RX 580 8GB",score:29,watts:185},
+{id:58,category:"gpu",name:"AMD Radeon RX 5500 XT",score:34,watts:130},
+{id:59,category:"gpu",name:"AMD Radeon RX 5600 XT",score:43,watts:150},
+{id:60,category:"gpu",name:"AMD Radeon RX 5700 XT",score:50,watts:225},
+{id:61,category:"gpu",name:"AMD Radeon RX 6600",score:52,watts:132},
+{id:62,category:"gpu",name:"AMD Radeon RX 6600 XT",score:57,watts:160},
+{id:63,category:"gpu",name:"AMD Radeon RX 6700 XT",score:67,watts:230},
+{id:64,category:"gpu",name:"AMD Radeon RX 6750 XT",score:70,watts:250},
+{id:65,category:"gpu",name:"AMD Radeon RX 6800 XT",score:81,watts:300},
+{id:66,category:"gpu",name:"AMD Radeon RX 6900 XT",score:85,watts:300},
+{id:67,category:"gpu",name:"AMD Radeon RX 7600",score:57,watts:165},
+{id:68,category:"gpu",name:"AMD Radeon RX 7600 XT",score:62,watts:190},
+{id:69,category:"gpu",name:"AMD Radeon RX 7700 XT",score:76,watts:245},
+{id:70,category:"gpu",name:"AMD Radeon RX 7800 XT",score:82,watts:263},
+{id:71,category:"gpu",name:"AMD Radeon RX 7900 GRE",score:87,watts:260},
+{id:72,category:"gpu",name:"AMD Radeon RX 7900 XT",score:92,watts:315},
+{id:73,category:"gpu",name:"AMD Radeon RX 7900 XTX",score:98,watts:355},
 
-            <button id="factButton">Ещё факт</button>
+{id:74,category:"motherboard",name:"ASUS PRIME H510M-K",socket:"LGA1200"},
+{id:75,category:"motherboard",name:"MSI H510M-A PRO",socket:"LGA1200"},
+{id:76,category:"motherboard",name:"Gigabyte B560M DS3H",socket:"LGA1200"},
+{id:77,category:"motherboard",name:"ASUS TUF GAMING B560M-PLUS",socket:"LGA1200"},
+{id:78,category:"motherboard",name:"MSI PRO H610M-E",socket:"LGA1700"},
+{id:79,category:"motherboard",name:"Gigabyte B660M DS3H DDR4",socket:"LGA1700"},
+{id:80,category:"motherboard",name:"MSI PRO B760M-P DDR4",socket:"LGA1700"},
+{id:81,category:"motherboard",name:"ASUS TUF GAMING B760-PLUS",socket:"LGA1700"},
+{id:82,category:"motherboard",name:"MSI MAG Z790 TOMAHAWK",socket:"LGA1700"},
+{id:83,category:"motherboard",name:"ASUS PRIME B450M-K II",socket:"AM4"},
+{id:84,category:"motherboard",name:"MSI B450M PRO-VDH MAX",socket:"AM4"},
+{id:85,category:"motherboard",name:"Gigabyte B550M DS3H",socket:"AM4"},
+{id:86,category:"motherboard",name:"MSI MAG B550 TOMAHAWK",socket:"AM4"},
+{id:87,category:"motherboard",name:"ASUS TUF GAMING B550-PLUS",socket:"AM4"},
+{id:88,category:"motherboard",name:"ASUS PRIME A620M-K",socket:"AM5"},
+{id:89,category:"motherboard",name:"MSI PRO B650M-P",socket:"AM5"},
+{id:90,category:"motherboard",name:"Gigabyte B650 EAGLE AX",socket:"AM5"},
+{id:91,category:"motherboard",name:"MSI MAG B650 TOMAHAWK WIFI",socket:"AM5"},
+{id:92,category:"motherboard",name:"ASUS TUF GAMING X670E-PLUS",socket:"AM5"},
 
-            <p>
-                Количество нажатий:
-                <span id="counter">0</span>
-            </p>
-        </section>
+{id:93,category:"ram",name:"Kingston Fury Beast 8GB DDR4",capacity:8,score:20},
+{id:94,category:"ram",name:"Kingston Fury Beast 16GB DDR4",capacity:16,score:35},
+{id:95,category:"ram",name:"Kingston Fury Beast 32GB DDR4",capacity:32,score:50},
+{id:96,category:"ram",name:"Corsair Vengeance LPX 16GB DDR4",capacity:16,score:35},
+{id:97,category:"ram",name:"Corsair Vengeance LPX 32GB DDR4",capacity:32,score:50},
+{id:98,category:"ram",name:"G.Skill Ripjaws V 16GB DDR4",capacity:16,score:35},
+{id:99,category:"ram",name:"G.Skill Ripjaws V 32GB DDR4",capacity:32,score:50},
+{id:100,category:"ram",name:"Kingston Fury Beast 16GB DDR5",capacity:16,score:43},
+{id:101,category:"ram",name:"Kingston Fury Beast 32GB DDR5",capacity:32,score:60},
+{id:102,category:"ram",name:"Kingston Fury Beast 64GB DDR5",capacity:64,score:75},
+{id:103,category:"ram",name:"Corsair Vengeance 32GB DDR5",capacity:32,score:60},
+{id:104,category:"ram",name:"G.Skill Trident Z5 32GB DDR5",capacity:32,score:62},
+{id:105,category:"ram",name:"G.Skill Trident Z5 64GB DDR5",capacity:64,score:77},
 
-        <section id="about">
-            <h2>О сайте</h2>
-            <p>Cat World — небольшой проект о наших пушистых друзьях.</p>
-        </section>
+{id:106,category:"storage",name:"Kingston A400 240GB SSD",capacity:240,score:20},
+{id:107,category:"storage",name:"Crucial BX500 480GB SSD",capacity:480,score:27},
+{id:108,category:"storage",name:"Samsung 870 EVO 1TB",capacity:1000,score:40},
+{id:109,category:"storage",name:"Samsung 980 500GB NVMe",capacity:500,score:50},
+{id:110,category:"storage",name:"Samsung 980 PRO 1TB NVMe",capacity:1000,score:70},
+{id:111,category:"storage",name:"WD Blue SN570 1TB",capacity:1000,score:55},
+{id:112,category:"storage",name:"WD Black SN850X 1TB",capacity:1000,score:78},
+{id:113,category:"storage",name:"WD Black SN850X 2TB",capacity:2000,score:82},
+{id:114,category:"storage",name:"Kingston NV2 1TB",capacity:1000,score:48},
+{id:115,category:"storage",name:"Kingston KC3000 2TB",capacity:2000,score:80},
+{id:116,category:"storage",name:"Seagate Barracuda 1TB HDD",capacity:1000,score:12},
+{id:117,category:"storage",name:"Seagate Barracuda 2TB HDD",capacity:2000,score:14},
 
-    </main>
+{id:118,category:"psu",name:"DeepCool PF550 550W",watts:550},
+{id:119,category:"psu",name:"DeepCool PK650D 650W",watts:650},
+{id:120,category:"psu",name:"DeepCool PM750D 750W",watts:750},
+{id:121,category:"psu",name:"be quiet! System Power 10 650W",watts:650},
+{id:122,category:"psu",name:"be quiet! Pure Power 12 M 750W",watts:750},
+{id:123,category:"psu",name:"Corsair CV650 650W",watts:650},
+{id:124,category:"psu",name:"Corsair RM750e 750W",watts:750},
+{id:125,category:"psu",name:"Corsair RM850x 850W",watts:850},
+{id:126,category:"psu",name:"MSI MAG A650BN 650W",watts:650},
+{id:127,category:"psu",name:"MSI MPG A850G 850W",watts:850},
+{id:128,category:"psu",name:"Seasonic Focus GX-750",watts:750},
+{id:129,category:"psu",name:"Seasonic Focus GX-850",watts:850},
 
-    <footer>
-        <p>© 2026 Cat World</p>
-    </footer>
+{id:130,category:"cooler",name:"DeepCool AG200",score:25},
+{id:131,category:"cooler",name:"DeepCool AK400",score:45},
+{id:132,category:"cooler",name:"DeepCool AK500",score:58},
+{id:133,category:"cooler",name:"DeepCool AK620",score:78},
+{id:134,category:"cooler",name:"Thermalright Peerless Assassin 120 SE",score:82},
+{id:135,category:"cooler",name:"Thermalright Phantom Spirit 120",score:87},
+{id:136,category:"cooler",name:"be quiet! Pure Rock 2",score:48},
+{id:137,category:"cooler",name:"be quiet! Dark Rock 5",score:75},
+{id:138,category:"cooler",name:"Noctua NH-U12S redux",score:57},
+{id:139,category:"cooler",name:"Noctua NH-D15",score:90},
+{id:140,category:"cooler",name:"DeepCool LS520 240mm",score:76},
+{id:141,category:"cooler",name:"Arctic Liquid Freezer III 240",score:86},
+{id:142,category:"cooler",name:"Arctic Liquid Freezer III 360",score:94}
+];
 
+const categoryNames=Object.fromEntries(categories.map(c=>[c.id,c.name]));
+let activeCategory="all";
+let build={};
+
+document.getElementById("totalParts").textContent=components.length;
+
+function showPage(id,link){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".nav a").forEach(a=>a.classList.remove("active"));
+if(link)link.classList.add("active");
+else{
+const index=id==="catalogPage"?0:1;
+document.querySelectorAll(".nav a")[index].classList.add("active");
+}
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderTabs(){
+document.getElementById("tabs").innerHTML=categories.map(c=>
+`<button class="tab ${activeCategory===c.id?"active":""}" onclick="setCategory('${c.id}')">${c.name}</button>`
+).join("");
+}
+
+function setCategory(id){
+activeCategory=id;
+renderTabs();
+renderCatalog();
+}
+
+function renderCatalog(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+let list=components.filter(c=>
+(activeCategory==="all"||c.category===activeCategory)&&
+c.name.toLowerCase().includes(q)
+);
+const sort=document.getElementById("sort").value;
+if(sort==="score")list.sort((a,b)=>(b.score||0)-(a.score||0));
+if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+
+document.getElementById("cards").innerHTML=list.length?list.map(c=>`
+<article class="component">
+<div class="comp-type">${categoryNames[c.category]}</div>
+<h3>${c.name}</h3>
+<div class="specs">
+${c.socket?`<span class="spec">${c.socket}</span>`:""}
+${c.capacity?`<span class="spec">${c.capacity>=1000?(c.capacity/1000)+" ТБ":c.capacity+" ГБ"}</span>`:""}
+${c.watts?`<span class="spec">${c.watts} Вт</span>`:""}
+${c.score?`<span class="spec">Уровень ${c.score}/100</span>`:""}
+</div>
+<div class="comp-bottom">
+<span class="score">${c.score?`PERF ${c.score}/100`:"КОМПОНЕНТ"}</span>
+<button class="add" onclick="addComponent(${c.id})" title="Добавить в сборку">+</button>
+</div>
+</article>`).join(""):`<div class="empty">Ничего не найдено. Попробуй изменить запрос.</div>`;
+}
+
+function addComponent(id){
+const c=components.find(x=>x.id===id);
+build[c.category]=c;
+renderBuild();
+showPage("builderPage");
+}
+
+function removeComponent(cat){
+delete build[cat];
+renderBuild();
+}
+
+function clearBuild(){
+build={};
+renderBuild();
+}
+
+function renderBuild(){
+const order=["cpu","gpu","motherboard","ram","storage","psu","cooler"];
+document.getElementById("buildList").innerHTML=order.map(cat=>{
+const c=build[cat];
+return `
+<div class="build-slot">
+<div class="slot-head">
+<span>${categoryNames[cat]}</span>
+${c?`<button class="remove" onclick="removeComponent('${cat}')">×</button>`:""}
+</div>
+${c?`<div class="slot-name">${c.name}</div>`:`<div class="placeholder">Компонент не выбран</div>`}
+</div>`;
+}).join("");
+
+const cpu=build.cpu;
+const gpu=build.gpu;
+const psu=build.psu;
+const watts=(cpu?.watts||0)+(gpu?.watts||0)+100;
+const totalScore=cpu&&gpu?Math.round((cpu.score+gpu.score)/2):(cpu?.score||gpu?.score||0);
+
+document.getElementById("buildScore").textContent=totalScore+" / 100";
+document.getElementById("powerBar").style.width=totalScore+"%";
+document.getElementById("buildWatts").textContent=(cpu||gpu?watts:0)+" Вт";
+document.getElementById("recommendedPsu").textContent=cpu||gpu?Math.ceil(watts*1.35/50)*50+" Вт":"—";
+
+let issues=[];
+if(cpu&&build.motherboard){
+if(cpu.socket!==build.motherboard.socket)issues.push("ОШИБКА: сокеты процессора и материнской платы не совпадают.");
+else issues.push("Сокет процессора и материнской платы совпадает.");
+}
+if(cpu&&build.motherboard&&build.ram){
+const boardDDR5=["A620","B650","X670"];
+const isDDR5=boardDDR5.some(x=>build.motherboard.name.includes(x));
+const ramDDR5=build.ram.name.includes("DDR5");
+if(isDDR5!==ramDDR5)issues.push("ВНИМАНИЕ: проверь совместимость DDR4/DDR5 с материнской платой.");
+}
+if(psu&&cpu&&gpu&&psu.watts<watts*1.25)issues.push("Мощности блока питания может быть недостаточно.");
+if(!cpu||!gpu)issues.push("Добавь процессор и видеокарту для оценки производительности.");
+if(!issues.length)issues.push("Основные проверки пройдены.");
+
+document.getElementById("compat").textContent=issues.join(" ");
+document.getElementById("compat").className="compat"+(issues.some(x=>x.includes("ОШИБКА")||x.includes("недостаточно")||x.includes("ВНИМАНИЕ"))?" warn":"");
+}
+
+function calculateFPS(){
+const cpu=build.cpu;
+const gpu=build.gpu;
+if(!cpu||!gpu){
+document.getElementById("fpsResult").textContent="НЕТ ДАННЫХ";
+document.getElementById("fpsNote").textContent="Добавь процессор и видеокарту в сборку.";
+return;
+}
+const game=document.getElementById("game").value;
+const q=document.getElementById("quality").value;
+const base={cs2:260,valorant:420,gta:150,fortnite:180,warzone:100,minecraft:300,pubg:130,warthunder:190}[game];
+const quality={low:1.35,medium:1,high:.78,ultra:.58}[q];
+const cpuFactor=.48+cpu.score/100*.65;
+const gpuFactor=.35+gpu.score/100*.8;
+const fps=Math.max(8,Math.round(base*quality*Math.min(cpuFactor,gpuFactor)*(.7+Math.max(cpuFactor,gpuFactor)*.3)));
+document.getElementById("fpsResult").textContent=fps+" FPS";
+document.getElementById("fpsNote").textContent="Приблизительная оценка. Реальный FPS зависит от разрешения, драйверов и настроек.";
+}
+
+function runBenchmark(){
+const cpu=build.cpu;
+const gpu=build.gpu;
+if(!cpu||!gpu){
+document.getElementById("benchCircle").textContent="—";
+document.getElementById("benchTitle").textContent="Недостаточно данных";
+document.getElementById("benchText").textContent="Добавь процессор и видеокарту в сборку.";
+return;
+}
+const score=Math.round((cpu.score*.45+gpu.score*.55)*100);
+const tier=score>=8500?"Энтузиаст":score>=7000?"Высокий класс":score>=5000?"Средний класс":"Начальный класс";
+document.getElementById("benchCircle").textContent=score;
+document.getElementById("benchTitle").textContent=tier;
+document.getElementById("benchText").textContent=`CPU: ${cpu.score}/100 · GPU: ${gpu.score}/100. Условный индекс, не результат реального теста.`;
+}
+
+renderTabs();
+renderCatalog();
+renderBuild();
+</script>
 </body>
 </html>

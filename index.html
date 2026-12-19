@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat World</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Cat World</h1>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#facts">Факты</a>
+            <a href="#about">О сайте</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <h2>Добро пожаловать!</h2>
+            <p>Самый пушистый сайт о кошках.</p>
+
+            <button onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">
+                Смотреть котиков
+            </button>
+        </section>
+
+        <section id="gallery">
+            <h2>Наши котики</h2>
+
+            <div class="cat-card">
+
+                <img
+                    id="catImage"
+                    src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400"
+                    alt="Котик"
+                >
+
+                <h3 id="catName">Мурзик</h3>
+
+                <p id="catDescription">Любитель поспать.</p>
+
+                <button id="nextCat">Следующий кот</button>
+
+            </div>
+        </section>
+
+        <section id="facts">
+            <h2>Интересные факты</h2>
+
+            <p id="factText">
+                Нажми кнопку, чтобы узнать факт!
+            </p>
+
+            <button id="factButton">Ещё факт</button>
+
+            <p>
+                Количество нажатий:
+                <span id="counter">0</span>
+            </p>
+        </section>
+
+        <section id="about">
+            <h2>О сайте</h2>
+            <p>Cat World — небольшой проект о наших пушистых друзьях.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Cat World</p>
+    </footer>
+
+</body>
+</html>
